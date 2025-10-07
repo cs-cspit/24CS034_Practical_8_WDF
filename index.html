@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Control Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Dark Theme */
+        :root {
+            --color-bg: #1a202c;
+            --color-bg-card: #2d3748;
+            --color-border: #4a5568;
+            --color-text-primary: #e2e8f0;
+            --color-text-secondary: #a0aec0;
+            --color-accent-start: #6b46c1;
+            --color-accent-end: #4299e1;
+            --color-edit: #38b2ac;
+            --color-delete: #f56565;
+        }
+
+        /* General Body & Font Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            margin: 0;
+            padding: 2rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-icon {
+            background-color: var(--color-accent-start);
+            color: white;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--color-text-primary);
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            margin: 0;
+            color: var(--color-text-secondary);
+        }
+
+        /* General Card Styling */
+        .card {
+            background-color: var(--color-bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header h2 {
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.5rem;
+        }
+
+        /* List for "Latest Events" */
+        .event-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .event-list-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .event-list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .event-list-item .title {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .event-list-item .details {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* Table for "All Events" */
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .events-table th, .events-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .events-table th {
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Link and Button Styles */
+        a {
+            text-decoration: none;
+        }
+        
+        .action-link.edit {
+            color: var(--color-edit);
+            margin-right: 1rem;
+        }
+        
+        .action-link.delete {
+            color: var(--color-delete);
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-image: linear-gradient(to right, var(--color-accent-start) 0%, var(--color-accent-end) 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: var(--color-border);
+            color: var(--color-text-primary);
+        }
+
+        /* Form Styling for Create Event Page */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--color-text-primary);
+            box-sizing: border-box;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    section
+          and uncomment the section.
+    -->
+
+    <div class="container">
+        <header class="header">
+            <div class="header-logo">
+                <span class="logo-icon">EV</span>
+                <div class="header-title">
+                    <h1>Events Control Center</h1>
+                    <p>Manage events, view latest items</p>
+                </div>
+            </div>
+            <button class="btn btn-primary">New Event</button>
+        </header>
+
+        <main class="dashboard-layout">
+            <section class="card">
+                <h2>Latest 5 Events</h2>
+                 <ul class="event-list">
+                    <li class="event-list-item">
+                        <span class="title">Final Project Demo</span>
+                        <span class="details">2025-12-10 — #5</span>
+                    </li>
+                    <li class="event-list-item">
+                        <span class="title">Career Fair</span>
+                        <span class="details">2025-11-15 — #4</span>
+                    </li>
+                    <li class="event-list-item">
+                        <span class="title">Workshop: MySQL Basics</span>
+                        <span class="details">2025-10-10 — #3</span>
+                    </li>
+                    <li class="event-list-item">
+                        <span class="title">Final Exam</span>
+                        <span class="details">2025-10-09 — #8</span>
+                    </li>
+                    <li class="event-list-item">
+                        <span class="title">Practical Exam</span>
+                        <span class="details">2025-10-08 — #6</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="card">
+                 <div class="card-header">
+                    <h2>All events</h2>
+                    <button class="btn btn-primary">+ Add</button>
+                </div>
+                <table class="events-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>5</td><td>Final Project Demo</td><td>2025-12-10</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                        <tr><td>4</td><td>Career Fair</td><td>2025-11-15</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                        <tr><td>3</td><td>Workshop: MySQL Basics</td><td>2025-10-10</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                        <tr><td>8</td><td>Final Exam</td><td>2025-10-09</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                        <tr><td>6</td><td>Practical Exam</td><td>2025-10-08</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                        <tr><td>2</td><td>Tech Talk: PHP Security</td><td>2025-10-05</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                        <tr><td>7</td><td>Annual Function</td><td>2025-10-01</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                        <tr><td>1</td><td>Orientation Session</td><td>2025-09-01</td><td><a href="#" class="action-link edit">Edit</a><a href="#" class="action-link delete">Delete</a></td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    </body>
+</html>
